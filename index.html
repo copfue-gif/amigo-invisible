@@ -3,21 +3,128 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amigo Invisible — Privado y Seguro</title>
+  <meta name="color-scheme" content="light dark">
+  <title>Amigo Invisible — Edición Navidad</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      /* Paleta clara navideña */
+      --bg: #f4efe6;
+      --bg-dot: rgba(180, 83, 9, 0.08);
       --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --success: #16a34a;
-      --whatsapp: #25d366;
-      --whatsapp-hover: #1ebe5d;
+      --surface: #faf7f2;
+      --text: #1c2421;
+      --muted: #5c6b66;
+      --primary: #b91c1c;
+      --primary-hover: #991b1b;
+      --accent-green: #166534;
+      --accent-gold: #b45309;
+      --gold-light: #f59e0b;
+      --badge-bg: #ecfdf5;
+      --badge-text: #166534;
+      --badge-border: #bbf7d0;
+      --whatsapp: #1fa855;
+      --whatsapp-hover: #178a44;
       --danger: #dc2626;
-      --border: #e2e8f0;
-      --radius: 12px;
+      --danger-hover-bg: #fef2f2;
+      --border: #e5ddd0;
+      --input-bg: #ffffff;
+      --btn-sec-bg: #f3eee5;
+      --btn-sec-hover: #e7dfd2;
+      --sent-bg: #f0fdf4;
+      --sent-border: #86efac;
+      --note-bg: #fefce8;
+      --note-text: #854d0e;
+      --note-border: #fde68a;
+      --err-bg: #fef2f2;
+      --err-text: #991b1b;
+      --err-border: #fecaca;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fde68a;
+      --wire: #334155;
+      --snow-color: rgba(180, 83, 9, 0.28);
+      --shadow: 0 12px 36px rgba(28, 25, 23, 0.1);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #08120f;
+        --bg-dot: rgba(251, 191, 36, 0.06);
+        --card: #101e1a;
+        --surface: #162823;
+        --text: #edf2f0;
+        --muted: #9ab0a8;
+        --primary: #dc2626;
+        --primary-hover: #ef4444;
+        --accent-green: #4ade80;
+        --accent-gold: #fbbf24;
+        --gold-light: #fcd34d;
+        --badge-bg: rgba(22, 101, 52, 0.3);
+        --badge-text: #86efac;
+        --badge-border: rgba(74, 222, 128, 0.28);
+        --whatsapp: #22c55e;
+        --whatsapp-hover: #16a34a;
+        --danger: #f87171;
+        --danger-hover-bg: rgba(220, 38, 38, 0.18);
+        --border: #233a33;
+        --input-bg: #0c1714;
+        --btn-sec-bg: #1a2d27;
+        --btn-sec-hover: #233b33;
+        --sent-bg: rgba(22, 163, 74, 0.16);
+        --sent-border: rgba(74, 222, 128, 0.35);
+        --note-bg: rgba(245, 158, 11, 0.14);
+        --note-text: #fde68a;
+        --note-border: rgba(251, 191, 36, 0.3);
+        --err-bg: rgba(220, 38, 38, 0.16);
+        --err-text: #fca5a5;
+        --err-border: rgba(248, 113, 113, 0.32);
+        --warn-bg: rgba(217, 119, 6, 0.16);
+        --warn-text: #fcd34d;
+        --warn-border: rgba(251, 191, 36, 0.3);
+        --wire: #475569;
+        --snow-color: rgba(255, 255, 255, 0.65);
+        --shadow: 0 16px 42px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #08120f;
+      --bg-dot: rgba(251, 191, 36, 0.06);
+      --card: #101e1a;
+      --surface: #162823;
+      --text: #edf2f0;
+      --muted: #9ab0a8;
+      --primary: #dc2626;
+      --primary-hover: #ef4444;
+      --accent-green: #4ade80;
+      --accent-gold: #fbbf24;
+      --gold-light: #fcd34d;
+      --badge-bg: rgba(22, 101, 52, 0.3);
+      --badge-text: #86efac;
+      --badge-border: rgba(74, 222, 128, 0.28);
+      --whatsapp: #22c55e;
+      --whatsapp-hover: #16a34a;
+      --danger: #f87171;
+      --danger-hover-bg: rgba(220, 38, 38, 0.18);
+      --border: #233a33;
+      --input-bg: #0c1714;
+      --btn-sec-bg: #1a2d27;
+      --btn-sec-hover: #233b33;
+      --sent-bg: rgba(22, 163, 74, 0.16);
+      --sent-border: rgba(74, 222, 128, 0.35);
+      --note-bg: rgba(245, 158, 11, 0.14);
+      --note-text: #fde68a;
+      --note-border: rgba(251, 191, 36, 0.3);
+      --err-bg: rgba(220, 38, 38, 0.16);
+      --err-text: #fca5a5;
+      --err-border: rgba(248, 113, 113, 0.32);
+      --warn-bg: rgba(217, 119, 6, 0.16);
+      --warn-text: #fcd34d;
+      --warn-border: rgba(251, 191, 36, 0.3);
+      --wire: #475569;
+      --snow-color: rgba(255, 255, 255, 0.65);
+      --shadow: 0 16px 42px rgba(0, 0, 0, 0.55);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,43 +132,245 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
       color: var(--text);
       line-height: 1.5;
-      padding: 24px 16px;
+      padding: 28px 16px 40px;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: flex-start;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
     }
 
+    /* ==================== NIEVE DE FONDO ==================== */
+    #snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -24px;
+      color: var(--snow-color);
+      user-select: none;
+      will-change: transform;
+      animation: snowfall linear infinite;
+    }
+
+    @keyframes snowfall {
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.85; }
+      100% { transform: translate3d(var(--drift, 30px), 105vh, 0) rotate(360deg); opacity: 0; }
+    }
+
+    /* ==================== CONTENEDOR PRINCIPAL ==================== */
     .container {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 640px;
+      max-width: 650px;
       background: var(--card);
       border-radius: var(--radius);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-      padding: 28px;
+      box-shadow: var(--shadow);
+      padding: 46px 28px 28px;
       border: 1px solid var(--border);
+      overflow: hidden;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
-    h1 { font-size: 1.6rem; margin-bottom: 6px; text-align: center; }
-    h2 { font-size: 1.1rem; margin: 24px 0 10px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-    .subtitle { text-align: center; color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
+    /* Guirnalda de luces navideñas */
+    .lights-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 10px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .lights-bar::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      height: 20px;
+      border-bottom: 2px solid var(--wire);
+      border-radius: 50%;
+    }
+
+    .bulb {
+      position: relative;
+      margin-top: 9px;
+      width: 10px;
+      height: 15px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 2px;
+      width: 6px;
+      height: 4px;
+      background: var(--wire);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .bulb.red    { background: #ef4444; box-shadow: 0 0 10px #ef4444; animation-delay: 0s; }
+    .bulb.gold   { background: #fbbf24; box-shadow: 0 0 10px #fbbf24; animation-delay: 0.6s; }
+    .bulb.green  { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: 1.2s; }
+    .bulb.warm   { background: #fef08a; box-shadow: 0 0 10px #fde047; animation-delay: 1.8s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; filter: brightness(1.15); }
+      50% { opacity: 0.42; filter: brightness(0.75); }
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 38px;
+      right: 16px;
+      background: var(--btn-sec-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      z-index: 3;
+    }
+    .theme-toggle:hover { background: var(--btn-sec-hover); }
+
+    /* ==================== MARCO DE FOTO FAMILIAR ==================== */
+    .family-photo-wrap {
+      position: relative;
+      margin: 0 auto 20px;
+      padding: 7px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #166534, #b91c1c, #d97706);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+    }
+
+    .family-photo-inner {
+      position: relative;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #111;
+      aspect-ratio: 16 / 9;
+    }
+
+    .family-photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: contrast(1.04);
+    }
+
+    .photo-caption-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(16, 24, 20, 0.72);
+      backdrop-filter: blur(4px);
+      color: #fef3c7;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      white-space: nowrap;
+    }
+
+    .holly-corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+    }
+    .holly-tl { top: -8px; left: -8px; }
+    .holly-br { bottom: -8px; right: -8px; transform: rotate(180deg); }
+
+    /* ==================== TIPOGRAFÍA Y ELEMENTOS ==================== */
+    h1 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+      text-align: center;
+      letter-spacing: -0.01em;
+    }
+    h2 {
+      font-size: 1.05rem;
+      margin: 22px 0 12px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .festive-divider {
+      text-align: center;
+      color: var(--accent-gold);
+      font-size: 0.85rem;
+      letter-spacing: 8px;
+      margin: 14px 0;
+      opacity: 0.85;
+      user-select: none;
+    }
 
     .badge {
       display: inline-block;
-      background: #eff6ff;
-      color: var(--primary);
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--badge-border);
       font-size: 0.78rem;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .center { text-align: center; }
 
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
 
     input[type="text"], select, textarea {
       width: 100%;
@@ -70,14 +379,17 @@
       border-radius: 8px;
       font-size: 0.95rem;
       font-family: inherit;
-      background: #fff;
+      background: var(--input-bg);
       color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
+
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.16);
     }
 
     .row { display: flex; gap: 8px; margin-bottom: 12px; }
@@ -94,28 +406,32 @@
       font-size: 0.92rem;
       font-weight: 600;
       font-family: inherit;
-      transition: background-color 0.15s, transform 0.05s;
+      transition: background-color 0.15s, transform 0.05s, border-color 0.15s;
     }
 
     button:active { transform: scale(0.98); }
 
-    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-full { width: 100%; padding: 13px; font-size: 1rem; margin-top: 12px; }
 
-    .btn-secondary { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-secondary {
+      background: var(--btn-sec-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--btn-sec-hover); }
 
-    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #ffffff; }
     .btn-whatsapp:hover { background: var(--whatsapp-hover); }
 
     .btn-danger-ghost {
       background: transparent;
       color: var(--danger);
       padding: 4px 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
-    .btn-danger-ghost:hover { background: #fef2f2; }
+    .btn-danger-ghost:hover { background: var(--danger-hover-bg); }
 
     .list { list-style: none; margin-top: 8px; }
     .list-item {
@@ -123,7 +439,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 8px 12px;
-      background: #f8fafc;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
       margin-bottom: 6px;
@@ -137,8 +453,9 @@
       font-size: 0.88rem;
       color: var(--muted);
       margin-bottom: 12px;
+      cursor: pointer;
     }
-    .checkbox-row input { width: auto; }
+    .checkbox-row input { width: auto; accent-color: var(--primary); }
 
     .alert {
       padding: 12px 14px;
@@ -147,8 +464,8 @@
       margin-bottom: 16px;
       display: none;
     }
-    .alert-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-    .alert-warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+    .alert-error { background: var(--err-bg); color: var(--err-text); border: 1px solid var(--err-border); }
+    .alert-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
 
     /* Resultados del organizador */
     .result-card {
@@ -161,62 +478,84 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       margin-bottom: 10px;
-      background: #f8fafc;
+      background: var(--surface);
+      transition: background-color 0.2s, border-color 0.2s;
     }
-    .result-card.sent { border-color: #bbf7d0; background: #f0fdf4; }
-    .result-name { font-weight: 700; font-size: 0.98rem; display: flex; align-items: center; gap: 6px; }
+    .result-card.sent { border-color: var(--sent-border); background: var(--sent-bg); }
+    .result-name { font-weight: 700; font-size: 0.98rem; display: flex; align-items: center; gap: 8px; }
     .result-actions { display: flex; gap: 6px; }
     .result-actions button { padding: 7px 12px; font-size: 0.84rem; }
 
     /* Pantalla de revelado para el participante */
     .reveal-box {
+      position: relative;
       text-align: center;
-      padding: 28px 20px;
-      background: #f8fafc;
-      border: 2px dashed var(--border);
+      padding: 32px 20px;
+      background: var(--surface);
+      border: 1.5px dashed var(--accent-gold);
       border-radius: var(--radius);
-      margin: 20px 0;
+      margin: 18px 0;
     }
     .reveal-target {
-      font-size: 2rem;
+      font-size: 2.15rem;
       font-weight: 800;
       color: var(--primary);
       margin: 14px 0;
-      animation: popIn 0.35s ease-out;
+      animation: popIn 0.4s ease-out;
     }
     .note-box {
-      background: #eff6ff;
-      color: #1e3a8a;
-      padding: 12px;
+      background: var(--note-bg);
+      color: var(--note-text);
+      border: 1px solid var(--note-border);
+      padding: 12px 14px;
       border-radius: 8px;
       font-size: 0.9rem;
       margin-top: 16px;
       white-space: pre-wrap;
     }
 
+    /* Confeti festivo */
+    .confetti-piece {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 1.15rem;
+      animation: confettiFall 1.8s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot)); opacity: 0; }
+    }
+
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.85); }
+      0% { opacity: 0; transform: scale(0.84); }
       100% { opacity: 1; transform: scale(1); }
     }
 
     .hidden { display: none !important; }
 
     .footer-note {
-      margin-top: 24px;
+      margin-top: 22px;
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
     .footer-link {
-      color: var(--primary);
+      color: var(--accent-gold);
       text-decoration: none;
       font-weight: 600;
       cursor: pointer;
     }
     .footer-link:hover { text-decoration: underline; }
 
+    @media (prefers-reduced-motion: reduce) {
+      .snowflake, .bulb, .confetti-piece { animation: none !important; }
+      #snow-layer { display: none; }
+    }
+
     @media (max-width: 500px) {
-      .container { padding: 20px 16px; }
+      .container { padding: 44px 16px 22px; }
       .row { flex-direction: column; }
       .result-card { flex-direction: column; align-items: stretch; }
       .result-actions { justify-content: stretch; }
@@ -226,24 +565,75 @@
 </head>
 <body>
 
+  <!-- Capa de nieve animada -->
+  <div id="snow-layer" aria-hidden="true"></div>
+
   <main class="container">
+    <!-- Guirnalda de luces navideñas -->
+    <div class="lights-bar" aria-hidden="true">
+      <span class="bulb red"></span>
+      <span class="bulb gold"></span>
+      <span class="bulb green"></span>
+      <span class="bulb warm"></span>
+      <span class="bulb red"></span>
+      <span class="bulb gold"></span>
+      <span class="bulb green"></span>
+      <span class="bulb warm"></span>
+      <span class="bulb red"></span>
+      <span class="bulb gold"></span>
+      <span class="bulb green"></span>
+      <span class="bulb warm"></span>
+    </div>
+
+    <button type="button" id="theme-toggle" class="theme-toggle" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema claro u oscuro">🌙</button>
+
+    <!-- Foto familiar con marco navideño (visible en ambas vistas) -->
+    <div id="family-photo-wrap" class="family-photo-wrap">
+      <!-- Acebo esquina superior izquierda -->
+      <svg class="holly-corner holly-tl" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M18 18 C10 6, 2 10, 5 18 C2 22, 10 26, 18 18 Z" fill="#15803d"/>
+        <path d="M18 18 C24 6, 36 8, 32 17 C36 22, 26 26, 18 18 Z" fill="#166534"/>
+        <circle cx="18" cy="18" r="3.4" fill="#dc2626"/>
+        <circle cx="14" cy="21" r="2.8" fill="#ef4444"/>
+        <circle cx="22" cy="21" r="2.8" fill="#b91c1c"/>
+      </svg>
+
+      <div class="family-photo-inner">
+        <img
+          src="P1090097.jpg"
+          alt="Imagen familiar navideña"
+          onerror="document.getElementById('family-photo-wrap').style.display='none'"
+        >
+        <div class="photo-caption-badge">✨ Feliz Navidad en Familia ✨</div>
+      </div>
+
+      <!-- Acebo esquina inferior derecha -->
+      <svg class="holly-corner holly-br" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M18 18 C10 6, 2 10, 5 18 C2 22, 10 26, 18 18 Z" fill="#15803d"/>
+        <path d="M18 18 C24 6, 36 8, 32 17 C36 22, 26 26, 18 18 Z" fill="#166534"/>
+        <circle cx="18" cy="18" r="3.4" fill="#dc2626"/>
+        <circle cx="14" cy="21" r="2.8" fill="#ef4444"/>
+        <circle cx="22" cy="21" r="2.8" fill="#b91c1c"/>
+      </svg>
+    </div>
+
     <!-- ==================== VISTA ORGANIZADOR ==================== -->
     <section id="organizer-view" class="hidden">
       <div class="center">
-        <span class="badge">🔒 Zero-Backend · Cifrado AES-GCM</span>
+        <span class="badge">🎄 Privado · Cifrado AES-GCM</span>
         <h1>Amigo Invisible</h1>
-        <p class="subtitle">Todo se ejecuta en tu navegador. Ningún dato se envía a servidores.</p>
+        <p class="subtitle">Todo se calcula en tu navegador. Ningún dato sale de tu dispositivo.</p>
       </div>
 
       <div id="local-warning" class="alert alert-warn">
-        Estás abriendo este archivo en local (<code>file://</code>). Puedes probar el sorteo aquí, pero para que los enlaces funcionen a otras personas debes subir este archivo a un hosting gratuito (GitHub Pages, Cloudflare Pages o Netlify).
+        Estás abriendo este archivo en local (<code>file://</code>). Puedes probar el sorteo aquí, pero para enviar enlaces a otras personas súbelo junto a <code>P1090097.jpg</code> a GitHub Pages.
       </div>
 
       <div id="error-box" class="alert alert-error"></div>
 
       <!-- Formulario de configuración -->
       <div id="setup-panel">
-        <h2>1. Datos del evento (opcional)</h2>
+        <h2>🔔 1. Datos del evento (opcional)</h2>
         <div class="field">
           <label for="event-title">Nombre del grupo o evento</label>
           <input type="text" id="event-title" placeholder="Ej: Navidad en familia 2026" maxlength="60">
@@ -253,14 +643,14 @@
           <textarea id="event-note" rows="2" placeholder="Ej: Presupuesto máximo 25€. Entrega el 24 de diciembre." maxlength="250"></textarea>
         </div>
 
-        <h2>2. Participantes</h2>
+        <h2>🎁 2. Participantes</h2>
         <div class="row">
           <input type="text" id="participant-input" placeholder="Nombre del participante" maxlength="40">
           <button type="button" id="add-participant-btn" class="btn-primary">Añadir</button>
         </div>
         <ul id="participants-list" class="list"></ul>
 
-        <h2>3. Exclusiones (opcional)</h2>
+        <h2>❄️ 3. Exclusiones (opcional)</h2>
         <div class="row">
           <select id="excl-from"><option value="">Quién regala...</option></select>
           <select id="excl-to"><option value="">No puede regalar a...</option></select>
@@ -273,27 +663,29 @@
         <ul id="exclusions-list" class="list"></ul>
 
         <button type="button" id="draw-btn" class="btn-primary btn-full">
-          🎲 Realizar Sorteo y Generar Enlaces
+          🎄 Realizar Sorteo y Generar Enlaces
         </button>
       </div>
 
       <!-- Panel de enlaces generados -->
       <div id="results-panel" class="hidden">
-        <h2>Enlaces cifrados listos para enviar</h2>
+        <h2>✉️ Enlaces cifrados listos para enviar</h2>
         <p class="subtitle" style="margin-bottom: 16px; text-align: left;">
-          Envía a cada persona <strong>solo su enlace</strong>. El resultado está cifrado dentro de la URL para que ni siquiera tú puedas verlo por accidente.
+          Envía a cada persona <strong>solo su enlace</strong>. El resultado está cifrado en la URL para que nadie pueda leerlo por accidente.
         </p>
         <div id="results-list"></div>
         <button type="button" id="reset-btn" class="btn-secondary btn-full">
           ↺ Crear un nuevo sorteo
         </button>
       </div>
+
+      <div class="festive-divider" aria-hidden="true">❄ ★ 🎄 ★ ❄</div>
     </section>
 
     <!-- ==================== VISTA PARTICIPANTE ==================== -->
     <section id="reveal-view" class="hidden">
       <div class="center">
-        <span class="badge">🎁 Sobre Secreto Cifrado</span>
+        <span class="badge">🎁 Sobre Secreto Navideño</span>
         <h1 id="reveal-event-title">Amigo Invisible</h1>
         <p class="subtitle" id="reveal-greeting"></p>
       </div>
@@ -302,20 +694,22 @@
 
       <div id="reveal-content" class="reveal-box">
         <div id="reveal-locked">
-          <p style="margin-bottom: 16px; color: var(--muted);">
+          <p style="margin-bottom: 18px; color: var(--muted);">
             Asegúrate de que nadie esté mirando tu pantalla antes de abrir el sobre.
           </p>
           <button type="button" id="open-envelope-btn" class="btn-primary">
-            👀 Descubrir mi Amigo Invisible
+            ✨ Descubrir mi Amigo Invisible
           </button>
         </div>
 
         <div id="reveal-unlocked" class="hidden">
-          <p style="color: var(--muted); font-size: 0.95rem;">Te ha tocado hacerle un regalo a:</p>
+          <p style="color: var(--muted); font-size: 0.95rem;">🎅 Te ha tocado hacerle un regalo a:</p>
           <div id="reveal-target" class="reveal-target"></div>
           <div id="reveal-note" class="note-box hidden"></div>
         </div>
       </div>
+
+      <div class="festive-divider" aria-hidden="true">❄ ★ 🎄 ★ ❄</div>
 
       <div class="footer-note">
         ¿Quieres organizar tu propio sorteo privado?
@@ -327,6 +721,77 @@
   <script>
     (() => {
       'use strict';
+
+      // =========================================================
+      // 0. GESTIÓN DE TEMA, NIEVE Y CONFETI NAVIDEÑO
+      // =========================================================
+      const themeBtn = document.getElementById('theme-toggle');
+      const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function isCurrentlyDark() {
+        const manual = document.documentElement.getAttribute('data-theme');
+        if (manual) return manual === 'dark';
+        return systemDarkQuery.matches;
+      }
+
+      function syncThemeIcon() {
+        themeBtn.textContent = isCurrentlyDark() ? '☀️' : '🌙';
+      }
+
+      themeBtn.addEventListener('click', () => {
+        const nextTheme = isCurrentlyDark() ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', nextTheme);
+        syncThemeIcon();
+      });
+
+      systemDarkQuery.addEventListener('change', syncThemeIcon);
+      syncThemeIcon();
+
+      // Generar copos de nieve suaves
+      (function initSnow() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const snowLayer = document.getElementById('snow-layer');
+        const symbols = ['❄', '❅', '❆', '•'];
+        const count = 26;
+
+        for (let i = 0; i < count; i++) {
+          const flake = document.createElement('span');
+          flake.className = 'snowflake';
+          flake.textContent = symbols[i % symbols.length];
+          flake.style.left = `${(Math.random() * 100).toFixed(1)}%`;
+          flake.style.fontSize = `${(0.65 + Math.random() * 0.9).toFixed(2)}rem`;
+          flake.style.animationDuration = `${(8 + Math.random() * 11).toFixed(1)}s`;
+          flake.style.animationDelay = `${(-Math.random() * 15).toFixed(1)}s`;
+          flake.style.setProperty('--drift', `${((Math.random() - 0.5) * 80).toFixed(0)}px`);
+          snowLayer.appendChild(flake);
+        }
+      })();
+
+      // Explosión discreta de confeti al abrir el sobre
+      function launchChristmasConfetti(originEl) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const rect = originEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const icons = ['✨', '🎄', '🎁', '⭐', '❄️', '🔔'];
+
+        for (let i = 0; i < 24; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'confetti-piece';
+          piece.textContent = icons[i % icons.length];
+          piece.style.left = `${cx}px`;
+          piece.style.top = `${cy}px`;
+
+          const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.3;
+          const dist = 70 + Math.random() * 140;
+          piece.style.setProperty('--tx', `${(Math.cos(angle) * dist).toFixed(0)}px`);
+          piece.style.setProperty('--ty', `${(Math.sin(angle) * dist - 30).toFixed(0)}px`);
+          piece.style.setProperty('--rot', `${((Math.random() - 0.5) * 360).toFixed(0)}deg`);
+
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), 1900);
+        }
+      }
 
       // =========================================================
       // 1. UTILIDADES CRIPTOGRÁFICAS (AES-GCM + FALLBACK LOCAL)
@@ -352,7 +817,6 @@
       async function encryptPayload(obj) {
         const plainBytes = encoder.encode(JSON.stringify(obj));
 
-        // Web Crypto API (AES-GCM 128-bit) disponible en HTTPS y localhost
         if (window.crypto && window.crypto.subtle) {
           const rawKey = crypto.getRandomValues(new Uint8Array(16));
           const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -367,7 +831,6 @@
           return '1.' + toBase64Url(combined);
         }
 
-        // Fallback seguro con One-Time Pad (XOR) para pruebas en file://
         const key = crypto.getRandomValues(new Uint8Array(plainBytes.length));
         const combined = new Uint8Array(plainBytes.length * 2);
         combined.set(key, 0);
@@ -432,15 +895,10 @@
         return copy;
       }
 
-      /**
-       * Resuelve el sorteo respetando exclusiones mediante backtracking
-       * con heurística MRV (Minimum Remaining Values) para evitar bloqueos.
-       */
       function solveSecretSanta(participants, exclusions) {
         const n = participants.length;
         const excludedSet = new Set(exclusions.map(e => `${e.from}|${e.to}`));
 
-        // Construir opciones válidas por participante
         const options = participants.map((giver, i) => {
           const valid = [];
           for (let j = 0; j < n; j++) {
@@ -451,10 +909,8 @@
           return { index: i, valid: shuffle(valid) };
         });
 
-        // Si alguien no tiene opciones válidas, es imposible
         if (options.some(o => o.valid.length === 0)) return null;
 
-        // Ordenar: primero los participantes con menos opciones (MRV)
         options.sort((a, b) => a.valid.length - b.valid.length);
 
         const assignment = new Array(n).fill(-1);
@@ -493,7 +949,7 @@
       // =========================================================
       const state = {
         participants: [],
-        exclusions: [] // { from: string, to: string }
+        exclusions: []
       };
 
       const el = {
@@ -565,7 +1021,6 @@
           el.participantsList.appendChild(li);
         });
 
-        // Actualizar selectores de exclusiones
         [el.exclFrom, el.exclTo].forEach((select, sIdx) => {
           const prev = select.value;
           select.textContent = '';
@@ -657,158 +1112,3 @@
 
         const pairs = solveSecretSanta(state.participants, state.exclusions);
         if (!pairs) {
-          showError('No existe ninguna combinación posible con las exclusiones actuales. Elimina alguna restricción e inténtalo de nuevo.');
-          return;
-        }
-
-        const title = el.eventTitle.value.trim();
-        const note = el.eventNote.value.trim();
-        const baseUrl = window.location.href.split('#')[0];
-
-        el.resultsList.textContent = '';
-
-        for (const pair of pairs) {
-          const token = await encryptPayload({
-            g: pair.giver,
-            r: pair.receiver,
-            t: title,
-            n: note
-          });
-          const secretUrl = `${baseUrl}#${token}`;
-
-          const card = document.createElement('div');
-          card.className = 'result-card';
-
-          const nameDiv = document.createElement('div');
-          nameDiv.className = 'result-name';
-          const statusIcon = document.createElement('span');
-          statusIcon.textContent = '✉️';
-          const nameText = document.createElement('span');
-          nameText.textContent = pair.giver;
-          nameDiv.append(statusIcon, nameText);
-
-          const actionsDiv = document.createElement('div');
-          actionsDiv.className = 'result-actions';
-
-          const markAsSent = () => {
-            card.classList.add('sent');
-            statusIcon.textContent = '✅';
-          };
-
-          const copyBtn = document.createElement('button');
-          copyBtn.type = 'button';
-          copyBtn.className = 'btn-secondary';
-          copyBtn.textContent = 'Copiar enlace';
-          copyBtn.addEventListener('click', async () => {
-            try {
-              await navigator.clipboard.writeText(secretUrl);
-              copyBtn.textContent = '¡Copiado!';
-              markAsSent();
-              setTimeout(() => { copyBtn.textContent = 'Copiar enlace'; }, 2000);
-            } catch {
-              window.prompt(`Copia el enlace secreto para ${pair.giver}:`, secretUrl);
-              markAsSent();
-            }
-          });
-
-          const waBtn = document.createElement('button');
-          waBtn.type = 'button';
-          waBtn.className = 'btn-whatsapp';
-          waBtn.textContent = 'WhatsApp';
-          waBtn.addEventListener('click', () => {
-            const header = title ? ` (${title})` : '';
-            const msg = `¡Hola ${pair.giver}! 🎁 Aquí tienes tu enlace privado para descubrir tu Amigo Invisible${header}:\n${secretUrl}`;
-            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-            markAsSent();
-          });
-
-          actionsDiv.append(copyBtn, waBtn);
-          card.append(nameDiv, actionsDiv);
-          el.resultsList.appendChild(card);
-        }
-
-        el.setupPanel.classList.add('hidden');
-        el.resultsPanel.classList.remove('hidden');
-      }
-
-      // =========================================================
-      // 6. ROUTER (MODO ORGANIZADOR VS MODO REVELADO)
-      // =========================================================
-      async function handleRoute() {
-        const hash = window.location.hash.slice(1).trim();
-
-        if (!hash) {
-          el.revealView.classList.add('hidden');
-          el.organizerView.classList.remove('hidden');
-          if (window.location.protocol === 'file:') {
-            el.localWarning.style.display = 'block';
-          }
-          return;
-        }
-
-        // Modo Participante
-        el.organizerView.classList.add('hidden');
-        el.revealView.classList.remove('hidden');
-        el.revealError.style.display = 'none';
-        el.revealContent.classList.remove('hidden');
-        el.revealLocked.classList.remove('hidden');
-        el.revealUnlocked.classList.add('hidden');
-
-        try {
-          const data = await decryptPayload(hash);
-          if (!data || !data.g || !data.r) throw new Error('Datos incompletos.');
-
-          el.revealEventTitle.textContent = data.t || 'Amigo Invisible';
-          el.revealGreeting.textContent = `¡Hola, ${data.g}! Este sobre es solo para ti.`;
-          el.revealTarget.textContent = data.r;
-
-          if (data.n) {
-            el.revealNote.textContent = data.n;
-            el.revealNote.classList.remove('hidden');
-          } else {
-            el.revealNote.classList.add('hidden');
-          }
-        } catch (err) {
-          el.revealContent.classList.add('hidden');
-          el.revealError.textContent = `No se pudo abrir el enlace: ${err.message}`;
-          el.revealError.style.display = 'block';
-        }
-      }
-
-      // =========================================================
-      // 7. EVENTOS
-      // =========================================================
-      el.addParticipantBtn.addEventListener('click', addParticipant);
-      el.participantInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          addParticipant();
-        }
-      });
-
-      el.addExclBtn.addEventListener('click', addExclusion);
-      el.drawBtn.addEventListener('click', runDraw);
-
-      el.resetBtn.addEventListener('click', () => {
-        el.resultsPanel.classList.add('hidden');
-        el.setupPanel.classList.remove('hidden');
-        el.resultsList.textContent = '';
-      });
-
-      el.openEnvelopeBtn.addEventListener('click', () => {
-        el.revealLocked.classList.add('hidden');
-        el.revealUnlocked.classList.remove('hidden');
-      });
-
-      el.createOwnLink.addEventListener('click', (e) => {
-        e.preventDefault();
-        history.pushState(null, '', window.location.pathname + window.location.search);
-        handleRoute();
-      });
-
-      window.addEventListener('hashchange', handleRoute);
-      handleRoute();
-    })();
-  </script>
-</body>
-</html>
